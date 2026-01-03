@@ -1,0 +1,21 @@
+# Netlify config
+netlify.toml
+
+# Reference files
+imabic master reference.md
+Imabic Master screenshot.png
+PLAN.md
+
+# Claude files
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vail Master - CW Sending Trainer</title>
+    <link rel="stylesheet" href="styles/dark.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">VAIL MASTER</h1>
+            <div class="header-info">
+                <span id="midi-status" class="help" title="MIDI device status">No MIDI</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Practice Area (Left) -->
+            <div class="practice-area">
+                <!-- Target and Echo Display -->
+                <div class="text-display">
+                    <div class="text-row">
+                        <span class="text-label">Target</span>
+                        <div class="text-content" id="target-text">
+                            <!-- Target text appears here -->
+                        </div>
+                    </div>
+                    <div class="text-row">
+                        <span class="text-label">Echo</span>
+                        <div class="echo-container">
+                            <div class="echo-content" id="echo-text">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ready-indicator" id="ready-indicator">
+                        Press Start to begin
+                    </div>
+                </div>
+
+                <!-- Scoreboard and Controls Row -->
+                <div class="controls-row">
+                    <!-- Scoreboard -->
+                    <div class="scoreboard">
+                        <div class="scoreboard-title">Scoreboard</div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Score</span>
+                            <span class="scoreboard-value" id="score-value">0 (0.0%)</span>
+                        </div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Perfect</span>
+                            <span class="scoreboard-value" id="perfect-value">0 (0.0%)</span>
+                        </div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Streak</span>
+                            <span class="scoreboard-value" id="streak-value">0 / 0</span>
+                        </div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Trial</span>
+                            <span class="scoreboard-value highlight" id="trial-value">- of -</span>
+                        </div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Trial Time</span>
+                            <span class="scoreboard-value" id="trial-time">0.0s</span>
+                        </div>
+                        <div class="scoreboard-item">
+                            <span class="scoreboard-label">Run Time</span>
+                            <span class="scoreboard-value" id="run-time">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls Panel -->
+                    <div class="controls-panel">
+                        <div class="control-row">
+                            <!-- Speed Control -->
+                            <div class="control-item">
+                                <label class="control-label" for="speed-slider">Speed</label>
+                                <div class="slider-control">
+                                    <input type="range" id="speed-slider" min="5" max="50" value="20">
+                                    <span class="value-display" id="speed-value">20 WPM</span>
+                                </div>
+                            </div>
+
+                            <!-- Sidetone Frequency -->
+                            <div class="control-item">
+                                <label class="control-label" for="tone-slider">Sidetone</label>
+                                <div class="slider-control">
+                                    <input type="range" id="tone-slider" min="400" max="800" value="550">
+                                    <span class="value-display" id="tone-value">550 Hz</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <!-- Practice Mode -->
+                            <div class="control-item">
+                                <label class="control-label" for="mode-select">Mode</label>
+                                <select id="mode-select">
+                                    <option value="sprint">Sprint</option>
+                                    <option value="sweepstakes">Sweepstakes</option>
+                                    <option value="mixed">Mixed</option>
+                                    <option value="uniform">Uniform</option>
+                                    <option value="clipboard">Clipboard</option>
+                                </select>
+                            </div>
+
+                            <!-- Run Length -->
+                            <div class="control-item">
+                                <label class="control-label" for="length-select">Run Length</label>
+                                <select id="length-select">
+                                    <option value="10">10 trials</option>
+                                    <option value="25">25 trials</option>
+                                    <option value="50">50 trials</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <!-- Keyer Mode -->
+                            <div class="control-item">
+                                <label class="control-label" for="keyer-select">Keyer</label>
+                                <select id="keyer-select">
+                                    <option value="cootie">Straight Key / Cootie</option>
+                                    <option value="bug">Bug</option>
+                                    <option value="elbug">ElBug</option>
+                                    <option value="singledot">Single Dot</option>
+                                    <option value="ultimatic">Ultimatic</option>
+                                    <option value="iambic">Iambic (Plain)</option>
+                                    <option value="iambica">Iambic A</option>
+                                    <option value="iambicb" selected>Iambic B</option>
+                                    <option value="keyahead">Keyahead</option>
+                                </select>
+                            </div>
+
+                            <!-- Your Callsign -->
+                            <div class="control-item">
+                                <label class="control-label" for="callsign-input">Your Call</label>
+                                <input type="text" id="callsign-input" class="input" placeholder="CALL" maxlength="10">
+                            </div>
+                        </div>
+
+                        <!-- Mixed/Uniform Mode Options (hidden by default) -->
+                        <div class="control-row" id="random-options" style="display: none;">
+                            <div class="control-item">
+                                <label class="control-label" for="group-count">Groups</label>
+                                <select id="group-count">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label class="control-label" for="group-length">Length</label>
+                                <select id="group-length">
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5" selected>5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="10">10</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <label class="control-label" for="charset-select">Characters</label>
+                                <select id="charset-select">
+                                    <option value="letters">Letters (A-Z)</option>
+                                    <option value="numbers">Numbers (0-9)</option>
+                                    <option value="punctuation">Punctuation</option>
+                                    <option value="prosigns">Prosigns</option>
+                                    <option value="full" selected>Full Set</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Volume Control -->
+                        <div class="control-row">
+                            <div class="control-item">
+                                <label class="control-label" for="volume-slider">Volume</label>
+                                <div class="slider-control">
+                                    <input type="range" id="volume-slider" min="0" max="100" value="50">
+                                    <span class="value-display" id="volume-value">50%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Settings (Collapsible) -->
+                        <details class="advanced-section">
+                            <summary class="advanced-toggle">Advanced Decoder Settings</summary>
+                            <div class="advanced-content">
+                                <div class="control-row">
+                                    <div class="control-item">
+                                        <label class="control-label" for="buffer-slider">Adaptive Buffer</label>
+                                        <div class="slider-control">
+                                            <input type="range" id="buffer-slider" min="5" max="50" value="20">
+                                            <span class="value-display" id="buffer-value">20</span>
+                                        </div>
+                                    </div>
+                                    <div class="control-item">
+                                        <label class="control-label" for="flush-slider">Flush Timeout</label>
+                                        <div class="slider-control">
+                                            <input type="range" id="flush-slider" min="200" max="2000" step="100" value="600">
+                                            <span class="value-display" id="flush-value">600 ms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="help advanced-help">Lower buffer = faster but less adaptive. Lower flush = quicker character finalization.</p>
+                            </div>
+                        </details>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button type="button" class="button is-primary" id="start-button">Start</button>
+                            <button type="button" class="button" id="practice-button">Free Practice</button>
+                            <button type="button" class="button is-danger" id="abort-button" style="display: none;">Abort</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Touch Buttons for Mobile -->
+                <div class="touch-buttons">
+                    <button type="button" class="touch-button dit key" data-key="0">DIT</button>
+                    <button type="button" class="touch-button straight key" data-key="2">KEY</button>
+                    <button type="button" class="touch-button dah key" data-key="1">DAH</button>
+                </div>
+            </div>
+
+            <!-- Score History Panel (Right) -->
+            <div class="score-panel">
+                <div class="score-panel-title">Score History</div>
+
+                <!-- Mode Tabs -->
+                <div class="score-tabs">
+                    <button type="button" class="is-active" data-mode="sprint">Sprint</button>
+                    <button type="button" data-mode="sweepstakes">SS</button>
+                    <button type="button" data-mode="mixed">Mixed</button>
+                    <button type="button" data-mode="uniform">Uniform</button>
+                    <button type="button" data-mode="clipboard">Clip</button>
+                </div>
+
+                <!-- Run Length Selector -->
+                <div class="run-length-selector">
+                    <button type="button" class="is-active" data-length="10">10</button>
+                    <button type="button" data-length="25">25</button>
+                    <button type="button" data-length="50">50</button>
+                </div>
+
+                <!-- Score Table -->
+                <div class="score-table-container">
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Call</th>
+                                <th>Score</th>
+                                <th>Eff%</th>
+                                <th>Perf</th>
+                                <th>Strk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="score-table-body">
+                            <!-- Score rows populated by JavaScript -->
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: #999;">No scores yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Analytics Section -->
+                <div class="analytics-section">
+                    <div class="scoreboard-title">Problem Characters</div>
+                    <div class="problem-chars" id="problem-chars">
+                        <span class="help">Complete some runs to see analytics</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Character Set Editor Modal (hidden by default) -->
+    <div class="modal-overlay" id="charset-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Custom Character Set</h3>
+            </div>
+            <div class="modal-body">
+                <p class="help">Click characters to include/exclude them from practice:</p>
+                <div class="charset-editor" id="charset-editor">
+                    <!-- Characters populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button" id="charset-cancel">Cancel</button>
+                <button type="button" class="button is-primary" id="charset-save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="scripts/main.mjs"></script>
+</body>
+</html>
