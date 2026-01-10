@@ -97,6 +97,9 @@ class VailMaster {
         this.updateUIState(PracticeState.IDLE)
 
         console.log('Vail Master initialized')
+
+        // Show help modal for first-time users
+        this.checkFirstTimeUser()
     }
 
     /**
@@ -403,6 +406,17 @@ class VailMaster {
             this.saveCustomCharset()
         })
 
+        // Help modal
+        document.getElementById('help-button').addEventListener('click', () => {
+            this.showHelpModal()
+        })
+        document.getElementById('help-close').addEventListener('click', () => {
+            this.hideHelpModal()
+        })
+        document.getElementById('help-done').addEventListener('click', () => {
+            this.hideHelpModal()
+        })
+
         // Initialize keyer on first user interaction
         document.addEventListener('click', () => this.ensureInitialized(), { once: true })
         document.addEventListener('keydown', () => this.ensureInitialized(), { once: true })
@@ -573,7 +587,26 @@ class VailMaster {
      * Update target display
      */
     updateTarget(target) {
-        document.getElementById('target-text').textContent = target
+        const targetEl = document.getElementById('target-text')
+        targetEl.textContent = target
+
+        // Calculate width based on target length + 10 extra characters
+        // Use a temporary span to measure actual text width
+        const measureSpan = document.createElement('span')
+        measureSpan.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap; font-family: Consolas, Monaco, Courier New, monospace; font-size: 1.5rem;'
+        measureSpan.textContent = target + '0'.repeat(10) // Add 10 extra chars for measurement
+        document.body.appendChild(measureSpan)
+        const measuredWidth = measureSpan.offsetWidth
+        document.body.removeChild(measureSpan)
+
+        // Set width on both target and echo containers (with padding accounted for)
+        const totalWidth = Math.max(300, measuredWidth + 32) // 32px for padding (0.75rem * 2 * 16px)
+        targetEl.style.width = `${totalWidth}px`
+
+        const echoContainer = document.querySelector('.echo-container')
+        if (echoContainer) {
+            echoContainer.style.width = `${totalWidth}px`
+        }
     }
 
     /**
@@ -586,8 +619,11 @@ class VailMaster {
         // Update text
         span.textContent = echo
 
-        // Scroll to show latest characters (right side)
-        echoEl.scrollLeft = echoEl.scrollWidth
+        // Scroll to show newest characters (they appear on the right, old ones scroll off left)
+        // Use requestAnimationFrame to ensure layout completes before getting scrollWidth
+        requestAnimationFrame(() => {
+            echoEl.scrollLeft = echoEl.scrollWidth - echoEl.clientWidth
+        })
     }
 
     /**
@@ -773,6 +809,38 @@ class VailMaster {
         }
 
         document.getElementById('charset-modal').style.display = 'none'
+    }
+
+    /**
+     * Check if this is first visit and show help modal
+     */
+    checkFirstTimeUser() {
+        const hasSeenHelp = Storage.getSetting('hasSeenHowToUse', false)
+        if (!hasSeenHelp) {
+            // Small delay to let UI settle
+            setTimeout(() => {
+                this.showHelpModal()
+            }, 500)
+        }
+    }
+
+    /**
+     * Show the help modal
+     */
+    showHelpModal() {
+        const modal = document.getElementById('help-modal')
+        modal.style.display = 'flex'
+
+        // Mark as seen
+        Storage.setSetting('hasSeenHowToUse', true)
+    }
+
+    /**
+     * Hide the help modal
+     */
+    hideHelpModal() {
+        const modal = document.getElementById('help-modal')
+        modal.style.display = 'none'
     }
 }
 

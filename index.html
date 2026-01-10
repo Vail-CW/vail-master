@@ -4,18 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vail Master - CW Sending Trainer</title>
-    <link rel="stylesheet" href="styles/dark.css">
-    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dark.css?v=1768086970">
+    <link rel="stylesheet" href="styles/main.css?v=1768086970">
 </head>
 <body>
     <div class="app-container">
         <!-- Header -->
         <header class="app-header">
             <h1 class="app-title">VAIL MASTER</h1>
+            <button type="button" class="button button-help" id="help-button">How to Use</button>
             <div class="header-info">
                 <span id="midi-status" class="help" title="MIDI device status">No MIDI</span>
             </div>
         </header>
+
+        <!-- Vail Adapter Banner (Top) -->
+        <div class="adapter-banner">
+            <span class="adapter-icon">🔌</span>
+            <span>Want to use your real CW keys with your computer? Build or buy an adapter at <a href="https://vailadapter.com" target="_blank" rel="noopener noreferrer">vailadapter.com</a></span>
+        </div>
 
         <!-- Main Content -->
         <main class="main-content">
@@ -283,6 +290,33 @@
                 </div>
             </div>
         </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-section">
+                        <p class="footer-credit">Inspired by <strong>Iambic Master</strong> by <strong>NA0N</strong></p>
+                        <p class="footer-credit">Developed by <strong>Brett KE9BOS</strong></p>
+                    </div>
+
+                    <div class="footer-section footer-links">
+                        <a href="mailto:ke9bos@pigletradio.org" class="footer-link">
+                            <span class="footer-link-icon">✉️</span>
+                            <span>ke9bos@pigletradio.org</span>
+                        </a>
+                        <a href="https://discord.gg/ERceAGnCr7" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <span class="footer-link-icon">💬</span>
+                            <span>Vail Community Discord</span>
+                        </a>
+                    </div>
+
+                    <div class="footer-section footer-coffee">
+                        <div id="bmc-button-container"></div>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <!-- Character Set Editor Modal (hidden by default) -->
@@ -304,7 +338,175 @@
         </div>
     </div>
 
+    <!-- How to Use Modal -->
+    <div class="modal-overlay" id="help-modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>How to Use Vail Master</h3>
+                <button type="button" class="modal-close" id="help-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Section 1: Getting Started -->
+                <div class="help-section">
+                    <h4>Getting Started</h4>
+                    <p>Vail Master is a Morse code sending trainer that helps you improve your CW (continuous wave) sending skills. The app displays target text, you send it using your key, and the decoder shows what you sent in real-time.</p>
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li>Choose a practice mode and settings</li>
+                        <li>Press Start to begin a run</li>
+                        <li>Target text appears - send each character in Morse code</li>
+                        <li>Your sending appears in the Echo line as it's decoded</li>
+                        <li>Green = correct, Red = error</li>
+                        <li>Scoreboard tracks your accuracy and progress</li>
+                    </ul>
+                    <p><strong>IMPORTANT - What Happens When You Make a Mistake:</strong></p>
+                    <p style="color: #ff6b6b; font-weight: bold;">If you send the wrong character, DON'T STOP! Keep sending until you get the target text perfect. The Echo will scroll like a ticker to the left, showing everything you sent. You must continue sending the entire target sequence correctly from the beginning to complete the trial. The Echo box acts like a scrolling ticker tape - it will keep sliding left as you send more characters until you finally match the target perfectly.</p>
+                </div>
+
+                <!-- Section 2: Understanding the Echo Ticker (CRITICAL) -->
+                <div class="help-section" style="background-color: #2a1a1a; padding: 1rem; border-left: 4px solid #ff6b6b; border-radius: 4px;">
+                    <h4 style="color: #ff6b6b;">🔴 CRITICAL: How the Echo Ticker Works</h4>
+                    <p><strong>This is the most important thing to understand about Vail Master:</strong></p>
+                    <p><strong>When you make a mistake:</strong></p>
+                    <ol style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li><strong>DO NOT STOP SENDING!</strong> Keep going no matter what.</li>
+                        <li>The Echo box will <strong>scroll left like a ticker tape</strong>, showing all the characters you're sending.</li>
+                        <li>You must <strong>start over from the beginning</strong> of the target text and send it perfectly.</li>
+                        <li>The Echo keeps scrolling left until your most recent characters match the target perfectly.</li>
+                        <li>Only when the Echo matches the target exactly will the trial complete.</li>
+                    </ol>
+                    <p><strong>Example:</strong> If the target is <code>ABC</code> and you send:</p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>You send: A ✓ (Echo shows: <span style="color: #0f0;">A</span>)</li>
+                        <li>You send: X ✗ (Echo shows: <span style="color: #0f0;">A</span><span style="color: #f00;">X</span>)</li>
+                        <li>Don't stop! Start over from the beginning...</li>
+                        <li>You send: A (Echo scrolls left, shows: <span style="color: #999;">AX</span><span style="color: #0f0;">A</span>)</li>
+                        <li>You send: B (Echo scrolls left, shows: <span style="color: #999;">XA</span><span style="color: #0f0;">AB</span>)</li>
+                        <li>You send: C (Echo scrolls left, shows: <span style="color: #999;">A</span><span style="color: #0f0;">ABC</span> ✓ Trial complete!)</li>
+                    </ul>
+                    <p><strong>Remember:</strong> The Echo is like a ticker tape that continuously scrolls left. Your job is to keep sending until the rightmost characters in the Echo match the target perfectly. Never stop - just start over and keep going!</p>
+                </div>
+
+                <!-- Section 2: Practice Modes -->
+                <div class="help-section">
+                    <h4>Practice Modes</h4>
+                    <p><strong>Sprint:</strong> Contest-style exchanges in the format <code>CALL # CALL NAME STATE</code><br>
+                    Example: <code>W1AW 123 A K3NK JOHN PA</code></p>
+
+                    <p><strong>Sweepstakes:</strong> ARRL Sweepstakes format <code>NR PREC CALL CK SEC</code><br>
+                    Example: <code>123 A W1AW 72 CT</code></p>
+
+                    <p><strong>Mixed:</strong> Random character groups for general practice. Configure groups, length, and character set.</p>
+
+                    <p><strong>Uniform:</strong> Repeated character groups (e.g., <code>AAAAA BBBBB</code>) for timing and rhythm practice.</p>
+
+                    <p><strong>Clipboard:</strong> Paste any text to practice. Text is automatically formatted.</p>
+
+                    <p><strong>Free Practice:</strong> No scoring, just practice sending with real-time echo feedback.</p>
+                </div>
+
+                <!-- Section 3: Input Methods -->
+                <div class="help-section">
+                    <h4>Input Methods</h4>
+                    <p><strong>Keyboard Controls:</strong></p>
+                    <ul>
+                        <li><code>Ctrl</code> (either side) - DIT paddle</li>
+                        <li><code>[</code> (left bracket) - DIT paddle</li>
+                        <li><code>]</code> (right bracket) - DAH paddle</li>
+                        <li><code>X</code> - DIT paddle (alternative)</li>
+                        <li><code>Z</code> - DAH paddle (alternative)</li>
+                    </ul>
+                    <p><strong>MIDI Devices:</strong> Connect USB MIDI paddles - status shown in header. Auto-detected when connected.</p>
+                    <p><strong>Touch Buttons:</strong> DIT/DAH buttons appear on mobile devices. Touch and hold to send.</p>
+                </div>
+
+                <!-- Section 4: Keyer Modes -->
+                <div class="help-section">
+                    <h4>Keyer Modes</h4>
+                    <ul>
+                        <li><strong>Straight Key / Cootie:</strong> Manual timing control</li>
+                        <li><strong>Bug:</strong> Automatic dits, manual dahs</li>
+                        <li><strong>ElBug:</strong> Enhanced bug mode</li>
+                        <li><strong>Single Dot:</strong> Single dit per press</li>
+                        <li><strong>Ultimatic:</strong> Last paddle wins</li>
+                        <li><strong>Iambic (Plain):</strong> Basic iambic keyer</li>
+                        <li><strong>Iambic A:</strong> Standard iambic mode</li>
+                        <li><strong>Iambic B:</strong> Most popular (default) - completes elements automatically</li>
+                        <li><strong>Keyahead:</strong> Buffers paddle input for smoother sending</li>
+                    </ul>
+                </div>
+
+                <!-- Section 5: Speed & Settings -->
+                <div class="help-section">
+                    <h4>Speed & Settings</h4>
+                    <p><strong>Speed (WPM):</strong> Range 5-50 WPM using standard PARIS timing. Adjustable during practice.</p>
+                    <p><strong>Sidetone Frequency:</strong> 400-800 Hz audio feedback when sending. Find your preferred tone.</p>
+                    <p><strong>Volume:</strong> 0-100% control for sidetone and feedback sounds.</p>
+                    <p><strong>Advanced Decoder Settings:</strong></p>
+                    <ul>
+                        <li><strong>Adaptive Buffer:</strong> Lower = faster character recognition but less adaptive to timing variations</li>
+                        <li><strong>Flush Timeout:</strong> Time before decoder finalizes a character (lower = quicker finalization)</li>
+                    </ul>
+                </div>
+
+                <!-- Section 6: Understanding the Scoreboard -->
+                <div class="help-section">
+                    <h4>Understanding the Scoreboard</h4>
+                    <p><strong>Score:</strong> Total correct characters / total characters, with efficiency percentage</p>
+                    <p><strong>Perfect:</strong> Trials with 100% accuracy, shown as count and percentage</p>
+                    <p><strong>Streak:</strong> Current and longest consecutive perfect trials</p>
+                    <p><strong>Trial:</strong> Current trial number out of total run length</p>
+                    <p><strong>Trial Time:</strong> Duration of current trial</p>
+                    <p><strong>Run Time:</strong> Total session duration</p>
+                </div>
+
+                <!-- Section 7: Score History -->
+                <div class="help-section">
+                    <h4>Score History & Analytics</h4>
+                    <p><strong>Score Table:</strong> View up to 20 recent scores, sorted by date. Filter by mode and run length.</p>
+                    <p><strong>Problem Characters:</strong> The app automatically tracks error rates for each character. After runs, check which characters need more practice.</p>
+                    <p>All data is saved locally in your browser and persists between sessions.</p>
+                </div>
+
+                <!-- Section 8: Tips for Success -->
+                <div class="help-section">
+                    <h4>Tips for Success</h4>
+                    <ul>
+                        <li><strong style="color: #ff6b6b;">🔴 MOST IMPORTANT: When you make a mistake, NEVER STOP! Keep sending and start the target over. The Echo will scroll like a ticker until you get it right.</strong></li>
+                        <li>Start slow - prioritize accuracy over speed</li>
+                        <li>Use Free Practice to warm up before scored runs</li>
+                        <li>Focus on consistent rhythm and timing</li>
+                        <li>Check Problem Characters and practice them in Uniform mode</li>
+                        <li>Gradually increase WPM as your accuracy improves</li>
+                        <li>Keep practice sessions short (10-15 minutes) but frequent</li>
+                        <li>Try different modes to keep practice varied and engaging</li>
+                        <li>Adjust decoder settings if characters aren't recognized correctly</li>
+                        <li><strong>Remember: The Echo scrolls left like a ticker tape - just keep sending until you match the target!</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button is-primary" id="help-done">Got it!</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
-    <script type="module" src="scripts/main.mjs"></script>
+    <script type="module" src="scripts/main.mjs?v=1768086970"></script>
+
+    <!-- Buy Me a Coffee Button -->
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ke9bos" data-color="#5F7FFF" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+
+    <!-- Initialize Buy Me a Coffee in footer -->
+    <script>
+        // Move BMC button to footer container when it loads
+        window.addEventListener('load', function() {
+            const bmcButton = document.querySelector('.bmc-button');
+            const container = document.getElementById('bmc-button-container');
+            if (bmcButton && container) {
+                container.appendChild(bmcButton);
+            }
+        });
+    </script>
 </body>
 </html>

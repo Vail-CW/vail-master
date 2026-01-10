@@ -8,7 +8,7 @@
 /* Main app container */
 .app-container {
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
     min-height: 100vh;
 }
 
@@ -20,6 +20,7 @@
     padding: 0.75rem 1.5rem;
     background-color: #363636;
     border-bottom: 1px solid #4a4a4a;
+    gap: 1rem;
 }
 
 .app-title {
@@ -27,6 +28,55 @@
     font-weight: bold;
     color: #0af;
     margin: 0;
+}
+
+/* How to Use button in header */
+.button-help {
+    background-color: transparent;
+    border: 1px solid #4a4a4a;
+    color: #999;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.button-help:hover {
+    border-color: #086;
+    color: #086;
+    background-color: rgba(0, 134, 102, 0.1);
+}
+
+/* Vail Adapter Banner (Top) */
+.adapter-banner {
+    background: linear-gradient(135deg, #1a3a52 0%, #2a4a62 100%);
+    border-bottom: 1px solid #4a6a82;
+    padding: 0.875rem 1.5rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.adapter-banner a {
+    color: #0af;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.adapter-banner a:hover {
+    color: #5df;
+    text-decoration: underline;
+}
+
+.adapter-icon {
+    font-size: 1.3rem;
 }
 
 /* Main content area */
@@ -76,7 +126,6 @@
 }
 
 .text-content {
-    flex: 1;
     font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
     font-size: 1.5rem;
     line-height: 1.4;
@@ -85,13 +134,16 @@
     padding: 0.75rem 1rem;
     border-radius: 4px;
     min-height: 3rem;
+    width: 600px; /* Fixed width to match echo box */
+    max-width: 100%; /* Responsive on small screens */
 }
 
 /* Echo ticker with scrolling */
 .echo-container {
-    flex: 1;
     overflow: hidden;
     position: relative;
+    width: 600px; /* Fixed width to prevent expansion */
+    max-width: 100%; /* Responsive on small screens */
 }
 
 .echo-content {
@@ -104,15 +156,20 @@
     border-radius: 4px;
     min-height: 3rem;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: clip;
-    direction: rtl; /* Right-to-left for ticker effect */
-    text-align: left;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    width: 100%; /* Force content to match container width */
+    max-width: 100%; /* Never exceed container */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+    -ms-overflow-style: none; /* Hide scrollbar IE/Edge */
+}
+
+.echo-content::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
 }
 
 .echo-content span {
-    direction: ltr;
-    unicode-bidi: bidi-override;
+    /* Span contains the text and can grow as needed */
 }
 
 /* Ready indicator */
@@ -499,6 +556,15 @@
     .touch-buttons {
         display: flex;
     }
+
+    .footer-info {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
 }
 
 @media screen and (max-width: 600px) {
@@ -508,6 +574,17 @@
 
     .app-title {
         font-size: 1.25rem;
+    }
+
+    .adapter-banner {
+        font-size: 0.85rem;
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .adapter-icon {
+        font-size: 1.5rem;
     }
 
     .main-content {
@@ -535,9 +612,82 @@
     }
 }
 
+/* Footer */
+.app-footer {
+    background-color: #2a2a2a;
+    border-top: 1px solid #4a4a4a;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.footer-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-credit {
+    color: #999;
+    font-size: 0.875rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.footer-credit strong {
+    color: #0af;
+}
+
+.footer-links {
+    gap: 0.75rem;
+}
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #999;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+    line-height: 1.6;
+}
+
+.footer-link:hover {
+    color: #0af;
+}
+
+.footer-link-icon {
+    font-size: 1.1rem;
+}
+
+.footer-coffee {
+    justify-content: center;
+    align-items: center;
+}
+
+#bmc-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /* Print styles */
 @media print {
     .app-header,
+    .app-footer,
+    .adapter-banner,
     .controls-panel,
     .touch-buttons,
     .action-buttons {

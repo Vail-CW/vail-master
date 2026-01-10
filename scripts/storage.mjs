@@ -21,7 +21,8 @@ const DEFAULT_SETTINGS = {
     feedbackSounds: true,
     autoAdvanceDelay: 1000,  // ms
     decoderBuffer: 20,       // Adaptive buffer size (lower = faster, less adaptive)
-    decoderFlush: 600        // Flush timeout in ms (lower = quicker character finalization)
+    decoderFlush: 600,       // Flush timeout in ms (lower = quicker character finalization)
+    hasSeenHowToUse: false   // First-time visitor detection
 }
 
 /**
