@@ -6,8 +6,9 @@ imabic master reference.md
 Imabic Master screenshot.png
 PLAN.md
 
-# Claude files
+# Development tools
 .claude/
+nul
 
 # OS files
 .DS_Store
@@ -19,3 +20,6 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+
+# Local Netlify folder
+.netlify
