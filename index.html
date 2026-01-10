@@ -314,7 +314,7 @@
 
                 <!-- Buy Me a Coffee -->
                 <div class="footer-coffee">
-                    <div id="bmc-button-container"></div>
+                    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ke9bos" data-color="#5F7FFF" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
                 </div>
             </div>
         </footer>
@@ -494,20 +494,5 @@
 
     <!-- Scripts -->
     <script type="module" src="scripts/main.mjs?v=1768086970"></script>
-
-    <!-- Buy Me a Coffee Button -->
-    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ke9bos" data-color="#5F7FFF" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
-
-    <!-- Initialize Buy Me a Coffee in footer -->
-    <script>
-        // Move BMC button to footer container when it loads
-        window.addEventListener('load', function() {
-            const bmcButton = document.querySelector('.bmc-button');
-            const container = document.getElementById('bmc-button-container');
-            if (bmcButton && container) {
-                container.appendChild(bmcButton);
-            }
-        });
-    </script>
 </body>
 </html>

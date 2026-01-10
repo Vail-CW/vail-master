@@ -676,17 +676,11 @@
     width: 100%;
 }
 
-#bmc-button-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
 /* Override BMC button styling to ensure centering */
-.bmc-button {
+.footer-coffee .bmc-button {
     margin-left: auto !important;
     margin-right: auto !important;
+    display: block !important;
 }
 
 /* Print styles */
