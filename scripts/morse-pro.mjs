@@ -100,7 +100,12 @@ for (var text in text2morseH) {
 }
 for (var sign in prosign2morseH) {
     text2morseproH[sign] = prosign2morseH[sign];
-    morsepro2textH[prosign2morseH[sign]] = sign;
+    // Prefer the plain character when a prosign shares its pattern
+    // ('+' vs <AR>, '&' vs <AS>, '(' vs <KN>) so decoded text matches
+    // generated character targets.
+    if (!(prosign2morseH[sign] in morsepro2textH)) {
+        morsepro2textH[prosign2morseH[sign]] = sign;
+    }
 }
 
 var tidyText = function(text) {
