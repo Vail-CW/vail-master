@@ -1,0 +1,26 @@
+# Netlify configuration for Vail Master
+# Static site - the build command only stamps a fresh cache-busting
+# version onto the ?v= asset URLs in index.html on every deploy.
+
+[build]
+  publish = "."
+  command = 'sed -i "s/v=[0-9]*/v=$(date +%s)/g" index.html'
+
+# Headers for proper MIME types and security
+[[headers]]
+  for = "/*.mjs"
+  [headers.values]
+    Content-Type = "application/javascript"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Redirects for SPA (not needed but good practice)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
